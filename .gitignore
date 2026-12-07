@@ -1,0 +1,9 @@
+node_modules/
+build/
+plugin/build/
+example/node_modules/
+example/ios/
+example/android/
+example/.expo/
+example/google-services.json
+*.tgz

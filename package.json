@@ -1,0 +1,72 @@
+{
+  "name": "@pushee/react-native-expo",
+  "version": "1.2.0",
+  "description": "Pushee push notifications for Expo and React Native apps (Expo module + config plugin).",
+  "license": "MIT",
+  "author": "Pixel & Process UG (haftungsbeschränkt)",
+  "homepage": "https://pushee.io/docs/quickstart-expo",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/pusheedotio/pushee-react-native.git"
+  },
+  "bugs": {
+    "url": "https://github.com/pusheedotio/pushee-react-native/issues"
+  },
+  "main": "build/index.js",
+  "types": "build/index.d.ts",
+  "files": [
+    "build",
+    "src",
+    "!src/__tests__",
+    "ios",
+    "android/build.gradle",
+    "android/src",
+    "plugin/build",
+    "plugin/ios-extension",
+    "app.plugin.js",
+    "expo-module.config.json",
+    "CHANGELOG.md"
+  ],
+  "keywords": [
+    "pushee",
+    "push",
+    "notifications",
+    "expo",
+    "react-native",
+    "apns",
+    "fcm"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && tsc -p plugin/tsconfig.json",
+    "clean": "rm -rf build plugin/build",
+    "lint": "tsc --noEmit -p tsconfig.test.json",
+    "test": "jest",
+    "prepack": "npm run clean && npm run build"
+  },
+  "dependencies": {
+    "@expo/config-plugins": "~58.0.11",
+    "@expo/config-types": "^58.0.3",
+    "@expo/plist": "^0.10.1"
+  },
+  "peerDependencies": {
+    "expo": ">=58",
+    "expo-crypto": "*",
+    "expo-modules-core": "*",
+    "expo-secure-store": "*",
+    "react": "*",
+    "react-native": "*"
+  },
+  "devDependencies": {
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.20.5",
+    "@types/react": "^19.3.0",
+    "expo-crypto": "~58.0.7",
+    "expo-modules-core": "~58.0.29",
+    "expo-secure-store": "~58.0.2",
+    "jest": "^30.5.2",
+    "react": "^19.3.1",
+    "react-native": "^0.88.1",
+    "ts-jest": "29.4",
+    "typescript": "^5.9.3"
+  }
+}

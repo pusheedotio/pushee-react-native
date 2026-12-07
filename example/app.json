@@ -1,0 +1,28 @@
+{
+  "expo": {
+    "name": "Pushee Example",
+    "slug": "pushee-expo-example",
+    "version": "1.0.0",
+    "scheme": "pusheeexample",
+    "ios": {
+      "bundleIdentifier": "io.pushee.example",
+      "buildNumber": "1"
+    },
+    "android": {
+      "package": "io.pushee.example",
+      "googleServicesFile": "./google-services.json"
+    },
+    "plugins": [
+      "expo-secure-store",
+      [
+        "@pushee/react-native-expo",
+        {
+          "androidChannelName": "Example notifications"
+        }
+      ]
+    ],
+    "extra": {
+      "pusheeAppKey": "pk_replace_with_your_app_key"
+    }
+  }
+}

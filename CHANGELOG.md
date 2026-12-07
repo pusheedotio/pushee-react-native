@@ -1,0 +1,15 @@
+# Changelog
+
+## 1.2.0
+
+- Launch URL: tapping a notification (not an action button) opens the push's `url` with `Linking.openURL` (http(s) in the browser or the app's link handler, other schemes as deep links). Unsafe URLs (`javascript:`, `data:`, `file:`, unparsable) are logged and skipped. New option `Pushee.init({ openLaunchUrl })`, default `true`.
+- New `PusheeNotification.launchUrl` (the safe launch URL or `null`). Android keeps `pushee_url` in `data` as well.
+- Silent pushes: new `PusheeNotification.silent`; silent pushes reach `addNotificationReceivedListener` on Android (data-only messages) and iOS (background pushes via `application(_:didReceiveRemoteNotification:fetchCompletionHandler:)`).
+- Android foreground notifications: large icon (`pushee_large_icon`, drawable name or https URL), group (`pushee_group`) and a group summary (`pushee_group_summary`) once a group has more than one notification.
+- iOS badge: the Notification Service Extension applies `pushee.badge_increment` to a count stored in the App Group (`pushee.badgeCount`, never below 0) and records `aps.badge`; new `Pushee.setBadgeCount(count)` (no-op on Android).
+- Fixed: Android showed an empty notification for a silent push in the foreground.
+
+## 1.1.0
+
+- First public release on npm (`@pushee/react-native-expo`).
+- Removed: base URL option (`Pushee.init({ baseUrl })`); the SDK always talks to https://pushee.io.

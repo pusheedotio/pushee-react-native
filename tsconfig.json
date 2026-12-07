@@ -1,0 +1,27 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["ES2022", "DOM"],
+    "module": "commonjs",
+    "moduleResolution": "node",
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noFallthroughCasesInSwitch": true,
+    "esModuleInterop": true,
+    "jsx": "react-jsx",
+    // react-native ships its types behind package.json "exports", which "node" resolution ignores.
+    "paths": { "react-native": ["./node_modules/react-native/types_generated/index.d.ts"] },
+    "skipLibCheck": true,
+    "declaration": true,
+    "sourceMap": true,
+    "outDir": "build",
+    "rootDir": "src",
+    "types": ["jest", "node"],
+    "jsx": "react-jsx",
+    // `react-native` declares its types under package.json `exports` only, which the classic
+    // `node` resolution does not read.
+    "paths": { "react-native": ["./node_modules/react-native/types_generated/index.d.ts"] }
+  },
+  "include": ["src"]
+}
