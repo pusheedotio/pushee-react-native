@@ -1,0 +1,115 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: Git ref to test (the release workflow passes the tag)
+        type: string
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ inputs.ref || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  test:
+    name: TypeScript (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [20, 22, 24]
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - name: Lint (type check)
+        run: npm run lint
+      - name: Test
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Package contents
+        if: matrix.node == 24
+        run: npm pack --dry-run
+
+  android:
+    name: Example app (Android, expo prebuild)
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v5
+      - name: Build the module and its config plugin
+        run: npm ci && npm run build
+      - name: Prebuild the example
+        working-directory: example
+        run: |
+          npm install --no-audit --no-fund
+          # The config plugin copies the app's Firebase config; a placeholder is enough to compile.
+          cat > google-services.json <<'JSON'
+          {
+            "project_info": { "project_number": "000000000000", "project_id": "pushee-ci", "storage_bucket": "pushee-ci.appspot.com" },
+            "client": [{
+              "client_info": { "mobilesdk_app_id": "1:000000000000:android:0000000000000000", "android_client_info": { "package_name": "io.pushee.example" } },
+              "api_key": [{ "current_key": "AIzaSyA-placeholder-000000000000000000" }]
+            }],
+            "configuration_version": "1"
+          }
+          JSON
+          npx expo prebuild --platform android --no-install
+      - name: Compile (debug)
+        working-directory: example/android
+        run: ./gradlew assembleDebug --no-daemon
+
+  ios:
+    name: Example app (iOS simulator, expo prebuild)
+    runs-on: macos-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ inputs.ref }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: npm
+      - name: Build the module and its config plugin
+        run: npm ci && npm run build
+      - name: Prebuild the example
+        working-directory: example
+        run: |
+          npm install --no-audit --no-fund
+          npx expo prebuild --platform ios
+      - name: Compile for the simulator
+        working-directory: example/ios
+        run: |
+          set -o pipefail
+          workspace="$(find . -maxdepth 1 -name '*.xcworkspace' | head -n 1)"
+          scheme="$(basename "$workspace" .xcworkspace)"
+          xcodebuild build -workspace "$workspace" -scheme "$scheme" -configuration Debug \
+            -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO -quiet

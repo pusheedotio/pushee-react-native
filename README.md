@@ -1,5 +1,7 @@
 # @pushee/react-native-expo
 
+[![CI](https://github.com/pusheedotio/pushee-react-native/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/pusheedotio/pushee-react-native/actions/workflows/ci.yml)
+
 Pushee push notifications for Expo and React Native apps: an Expo module (TypeScript API, Swift and Kotlin native layers) and a config plugin that sets up APNs, a Notification Service Extension and Firebase.
 
 - **Requires a development build** (`expo-dev-client`, `npx expo prebuild` / EAS Build). It does not work in Expo Go.
