@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.2.1
 
 - Android: when the app has no launcher activity, the notification tap intent is limited to the app's own package instead of being an implicit intent.
 

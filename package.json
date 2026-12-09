@@ -1,6 +1,6 @@
 {
   "name": "@pushee/react-native-expo",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "Pushee push notifications for Expo and React Native apps (Expo module + config plugin).",
   "license": "MIT",
   "author": "Pixel & Process UG (haftungsbeschränkt)",
