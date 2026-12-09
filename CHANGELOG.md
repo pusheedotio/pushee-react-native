@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Android: when the app has no launcher activity, the notification tap intent is limited to the app's own package instead of being an implicit intent.
+
 ## 1.2.0
 
 - Launch URL: tapping a notification (not an action button) opens the push's `url` with `Linking.openURL` (http(s) in the browser or the app's link handler, other schemes as deep links). Unsafe URLs (`javascript:`, `data:`, `file:`, unparsable) are logged and skipped. New option `Pushee.init({ openLaunchUrl })`, default `true`.

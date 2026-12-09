@@ -194,7 +194,7 @@ object PusheeNotifications {
   }
 
   private fun openIntent(context: Context, data: Map<String, String>, title: String?, body: String?, tag: String, actionId: String?, slot: Int): PendingIntent {
-    val launch = context.packageManager.getLaunchIntentForPackage(context.packageName) ?: Intent()
+    val launch = context.packageManager.getLaunchIntentForPackage(context.packageName) ?: Intent().setPackage(context.packageName)
     launch.addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP)
     launch.putExtra(EXTRA_OPEN, true)
     launch.putExtra(EXTRA_TAG, tag)
