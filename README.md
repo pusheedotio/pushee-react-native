@@ -341,6 +341,6 @@ npm run lint    # tsc --noEmit over sources and tests
 PUSHEE_XCODEBUILD=1 npm test   # macOS: also builds the generated extension target for the simulator
 ```
 
-The wire-format tests compare the SDK's requests with the example blocks of the Pushee device API contract through `src/__tests__/contract/contract-examples.json`; the maintainers keep that copy in sync with the API.
+The wire-format tests compare the SDK's requests with the example blocks of the Pushee device API contract through `src/__tests__/contract/contract-examples.json`, and `contract-rules.test.ts` replays `contract-rules.json` (retry rules, tag and event validation, payload parsing, launch URLs); the maintainers keep these copies of the shared contract fixtures in sync with the API.
 
 Example app: `example/` (needs `npm run build` in this folder first, your app key in `example/app.json`, `example/google-services.json`, then `cd example && npm install && npx expo run:ios`).

@@ -221,7 +221,7 @@ export function PusheeInbox(props: PusheeInboxProps): ReactElement {
           <Text style={[styles.buttonText, { color: unread === 0 ? colors.faint : accent }]}>{labels.markAllRead}</Text>
         </Pressable>
       </View>
-    ) : null;
+    ) : undefined;
 
   return (
     <FlatList
@@ -236,7 +236,7 @@ export function PusheeInbox(props: PusheeInboxProps): ReactElement {
           <Text style={[styles.stateText, { color: colors.muted }]}>{labels.empty}</Text>
         </View>
       }
-      ListFooterComponent={inbox.status === 'loadingMore' ? <ActivityIndicator style={styles.footer} color={accent} accessibilityLabel={labels.loading} /> : null}
+      ListFooterComponent={inbox.status === 'loadingMore' ? <ActivityIndicator style={styles.footer} color={accent} accessibilityLabel={labels.loading} /> : undefined}
       onEndReached={() => void inbox.loadMore()}
       onEndReachedThreshold={0.5}
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={accent} colors={[accent]} />}

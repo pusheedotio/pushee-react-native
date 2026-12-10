@@ -1,6 +1,6 @@
 {
   "name": "@pushee/react-native-expo",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Pushee push notifications for Expo and React Native apps (Expo module + config plugin).",
   "license": "MIT",
   "author": "Pixel & Process UG (haftungsbeschränkt)",
@@ -44,9 +44,9 @@
     "prepack": "npm run clean && npm run build"
   },
   "dependencies": {
-    "@expo/config-plugins": "~58.0.11",
+    "@expo/config-plugins": "~58.0.14",
     "@expo/config-types": "^58.0.3",
-    "@expo/plist": "^0.10.1"
+    "@expo/plist": "^0.10.2"
   },
   "peerDependencies": {
     "expo": ">=58",
@@ -58,15 +58,15 @@
   },
   "devDependencies": {
     "@types/jest": "^30.0.0",
-    "@types/node": "^22.20.5",
-    "@types/react": "^19.3.0",
-    "expo-crypto": "~58.0.7",
-    "expo-modules-core": "~58.0.29",
-    "expo-secure-store": "~58.0.2",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.3",
+    "expo-crypto": "~58.0.9",
+    "expo-modules-core": "~58.2.1",
+    "expo-secure-store": "~58.0.4",
     "jest": "^30.5.2",
     "react": "^19.3.1",
-    "react-native": "^0.88.1",
+    "react-native": "^0.88.2",
     "ts-jest": "29.4",
-    "typescript": "^5.9.3"
+    "typescript": "^6.0.3"
   }
 }

@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'io.pushee'
-version = '1.2.1'
+version = '1.2.2'
 
 // Override from the app's android/build.gradle with `ext { pusheeFirebaseMessagingVersion = "..." }`
 // when another library pins firebase-messaging.
@@ -16,7 +16,7 @@ android {
   namespace "expo.modules.pushee"
   defaultConfig {
     versionCode 1
-    versionName '1.2.1'
+    versionName '1.2.2'
   }
 }
 

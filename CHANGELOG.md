@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.2
+
+- Dependencies: `@expo/config-plugins` ~58.0.14, `@expo/plist` ^0.10.2; tested against `expo-modules-core` 58.2, React Native 0.88.2 and TypeScript 6.
+- `PusheeInbox` passes `undefined` instead of `null` for an absent list header or footer (React Native's exported types do not accept `null` there). No visible change.
+
 ## 1.2.1
 
 - Android: when the app has no launcher activity, the notification tap intent is limited to the app's own package instead of being an implicit intent.
