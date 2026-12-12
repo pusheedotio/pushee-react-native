@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.3.0
+
+- Tags: when the project declared a type for a tag key and a value does not fit it, the server leaves that tag out and lists the key in `rejected_tags`. The SDK now logs those keys as a warning (never the values); `setTags` still resolves with the stored tags.
+- Dependencies: tested against `expo-modules-core` 58.2.2.
+
 ## 1.2.2
 
 - Dependencies: `@expo/config-plugins` ~58.0.14, `@expo/plist` ^0.10.2; tested against `expo-modules-core` 58.2, React Native 0.88.2 and TypeScript 6.
